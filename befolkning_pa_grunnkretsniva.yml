@@ -7,7 +7,3 @@ scopes:
   url: inputs/befolkning-pa-grunnkretsniva/grunnkretser-2026.feature_types.json
   generator: custom
   description: Datamodell (Manuell datamodell)
-- name: Manuell datamodell
-  url: inputs/befolkning-pa-grunnkretsniva/manuell-datamodell.feature_types.json
-  generator: custom
-  description: Datamodell (Manuell datamodell)
