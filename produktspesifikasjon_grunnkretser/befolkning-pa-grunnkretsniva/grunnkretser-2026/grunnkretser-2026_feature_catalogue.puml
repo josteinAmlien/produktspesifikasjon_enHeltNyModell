@@ -1,0 +1,80 @@
+@startuml
+' For wide diagrams, render with: plantuml -DPLANTUML_LIMIT_SIZE=16384 ...
+' The 'scale max' directive below caps the rendered output to prevent the
+' default PlantUML 4096px size limit from cropping the diagram.
+scale max 4000*4000
+
+title Befolkning på grunnkretsnivå - Grunnkretser-2026 - Objekttyper
+
+skinparam backgroundColor #F5F5F5
+skinparam shadowing false
+skinparam RoundCorner 6
+skinparam ArrowColor #6C8198
+skinparam wrapWidth 200
+skinparam class {
+  BackgroundColor #FBF2E8
+  BorderColor #9C8578
+  FontColor #2D201A
+  HeaderBackgroundColor #EFE1D6
+  HeaderFontColor #2D201A
+  AttributeIconSize 0
+}
+skinparam note {
+  BackgroundColor #FFFFFF
+  BorderColor #6C8198
+  FontColor #2D201A
+}
+skinparam stereotypeCBackgroundColor #EAD9CE
+skinparam stereotypeCBorderColor #9C8578
+skinparam stereotypeCFontColor #2D201A
+
+package "Objekttyper" {
+
+  class Grunnkrets <<featureType>> {
+    + område [0..1] : GM_MultiSurface
+    + grunnkretsId [1] : OmrådeId
+    + kommunenummer [0..1] : Kommunenummer
+  }
+
+  class "Delområde" as Delomr_de <<featureType>> {
+    + område [0..1] : GM_MultiSurface
+    + delområdeId [0..1] : OmrådeId
+    + kommunenummer [0..1] : Kommunenummer
+  }
+
+  abstract class SOSIObjekt <<featureType>> {
+    + datafangstdato [0..1] : Date
+    + datauttaksdato [0..1] : Date
+    + opphav [0..1] : CharacterString
+    + identifikasjon [1] : Identifikasjon
+    + oppdateringsdato [0..1] : CharacterString
+    + gyldigTil [0..1] : Date
+    + gyldigFra [0..1] : Date
+  }
+
+  class Grense <<featureType>> {
+    + kvalitet [0..1] : Posisjonskvalitet
+    + grenselinje [1] : GM_Curve
+    + avgrensningstype [1] : Avgrensningstype
+  }
+
+  class "OmrådeId" as Omr_deId <<dataType>> {
+    + nummer [1] : CharacterString
+    + navn [0..1] : CharacterString
+  }
+
+  class Posisjonskvalitet <<dataType>> {
+    + målemetode [0..1] : Målemetode
+    + nøyaktighet [0..1] : Integer
+  }
+}
+
+  SOSIObjekt <|-- Grunnkrets
+  Grunnkrets --> Delomr_de : delområde [0..1]
+  Grunnkrets --> Grense : avgrensesAv [0..*]
+  SOSIObjekt <|-- Delomr_de
+  Delomr_de --> Grunnkrets : grunnkrets [0..*]
+  Delomr_de --> Grense : avgrensesAv [0..*]
+  SOSIObjekt <|-- Grense
+
+@enduml
