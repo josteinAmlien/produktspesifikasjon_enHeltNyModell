@@ -19,7 +19,7 @@
           {
             "name": "nummer",
             "type": "CharacterString",
-            "cardinality": "0..1",
+            "cardinality": "1",
             "description": "numerisk streng på 8 siffer, som entydig identifiserer området"
           },
           {
@@ -28,13 +28,22 @@
             "cardinality": "0..1",
             "description": "offisielt navn på området"
           }
-        ]
+        ],
+        "typeDescription": ""
       },
       {
         "name": "kommunenummer",
-        "type": "CharacterString",
+        "type": "Kommunenummer",
         "cardinality": "0..1",
-        "description": "identifikasjon av hvilken kommune grunnkretsen tilhører"
+        "description": "identifikasjon av hvilken kommune grunnkretsen tilhører",
+        "standardType": "Kommunenummer",
+        "valueDomain": {
+          "kind": "codelist",
+          "definition": "Nummerering av kommuner i henhold til SSB sin offisielle liste Merknad: Inneholder fremtidige, gyldige og utgåtte kommunenummer. Det presiseres at kommune alltid skal ha 4 sifre, dvs. eventuelt med ledende null. Kommune benyttes for kopling mot en rekke andre registre som også benytter 4 sifre.",
+          "asDictionary": "true",
+          "codeList": "https://register.geonorge.no/sosi-kodelister/inndelinger/inndelingsbase/kommunenummer",
+          "listedValues": []
+        }
       }
     ],
     "relationships": {
@@ -71,13 +80,28 @@
         "type": "OmrådeId",
         "cardinality": "0..1",
         "description": "nummer og navn som identifiserer delområdet",
-        "attributes": []
+        "attributes": [
+          {
+            "name": "nummer",
+            "type": "CharacterString",
+            "cardinality": "1",
+            "description": "numerisk streng på 8 siffer, som entydig identifiserer området"
+          },
+          {
+            "name": "navn",
+            "type": "CharacterString",
+            "cardinality": "0..1",
+            "description": "offisielt navn på området"
+          }
+        ],
+        "typeDescription": ""
       },
       {
         "name": "kommunenummer",
-        "type": "CharacterString",
+        "type": "",
         "cardinality": "0..1",
-        "description": "identifikasjon av kommunen som delområdet tilhører"
+        "description": "identifikasjon av kommunen som delområdet tilhører",
+        "standardType": ""
       }
     ],
     "relationships": {
@@ -126,7 +150,8 @@
         "type": "Identifikasjon",
         "cardinality": "1",
         "description": "unik identifikasjon av dataobjektet \n",
-        "attributes": []
+        "attributes": [],
+        "typeDescription": ""
       },
       {
         "name": "oppdateringsdato",
@@ -168,7 +193,8 @@
               "kind": "codelist",
               "listedValues": [],
               "asDictionary": "true",
-              "codeList": "https://register.geonorge.no/sosi-kodelister/generelle-konsepter/4.5/målemetodekode"
+              "codeList": "https://register.geonorge.no/sosi-kodelister/generelle-konsepter/4.5/målemetodekode",
+              "definition": ""
             }
           },
           {
@@ -177,7 +203,8 @@
             "cardinality": "0..1",
             "description": "linjas tverravvik i cm"
           }
-        ]
+        ],
+        "typeDescription": ""
       },
       {
         "name": "grenselinje",
@@ -199,7 +226,8 @@
               "description": "kommunegresne"
             }
           ],
-          "asDictionary": "false"
+          "asDictionary": "false",
+          "definition": ""
         }
       }
     ],
@@ -207,6 +235,86 @@
       "inheritance": [
         "SOSIObjekt"
       ]
+    }
+  },
+  {
+    "kind": "datatype",
+    "name": "OmrådeId",
+    "description": "",
+    "attributes": [
+      {
+        "name": "nummer",
+        "type": "CharacterString",
+        "cardinality": "1",
+        "description": "numerisk streng på 8 siffer, som entydig identifiserer området"
+      },
+      {
+        "name": "navn",
+        "type": "CharacterString",
+        "cardinality": "0..1",
+        "description": "offisielt navn på området"
+      }
+    ]
+  },
+  {
+    "kind": "datatype",
+    "name": "Identifikasjon",
+    "description": "",
+    "attributes": []
+  },
+  {
+    "kind": "datatype",
+    "name": "Posisjonskvalitet",
+    "description": "",
+    "attributes": [
+      {
+        "name": "målemetode",
+        "type": "Målemetode",
+        "cardinality": "0..1",
+        "description": "metode for måling i grunnriss",
+        "valueDomain": {
+          "kind": "codelist",
+          "listedValues": [],
+          "asDictionary": "true",
+          "codeList": "https://register.geonorge.no/sosi-kodelister/generelle-konsepter/4.5/målemetodekode",
+          "definition": ""
+        }
+      },
+      {
+        "name": "nøyaktighet",
+        "type": "Integer",
+        "cardinality": "0..1",
+        "description": "linjas tverravvik i cm"
+      }
+    ]
+  },
+  {
+    "kind": "codelist",
+    "name": "Målemetode",
+    "description": "",
+    "valueDomain": {
+      "kind": "codelist",
+      "listedValues": [],
+      "asDictionary": "true",
+      "codeList": "https://register.geonorge.no/sosi-kodelister/generelle-konsepter/4.5/målemetodekode",
+      "definition": ""
+    }
+  },
+  {
+    "kind": "codelist",
+    "name": "Avgrensningstype",
+    "description": "",
+    "valueDomain": {
+      "kind": "codelist",
+      "listedValues": [
+        {
+          "value": "kommunegresne",
+          "label": "",
+          "description": "kommunegresne"
+        }
+      ],
+      "asDictionary": "false",
+      "definition": ""
     }
   }
 ]
